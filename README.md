@@ -78,3 +78,13 @@ The application is configured for deployment on Vercel:
 2. Connect your repository to Vercel
 3. Configure environment variables in Vercel dashboard
 4. Deploy!
+
+## Tests
+
+Order math and input checks live in `app/lib/pricing.ts` with no framework imports, so they run under the built-in Node test runner (Node 22.18 or newer, no extra dependencies):
+
+```
+npm test
+```
+
+Order totals are summed in integer cents to avoid floating point drift. `app/lib/utils.ts` re-exports the helpers so existing imports keep working.
